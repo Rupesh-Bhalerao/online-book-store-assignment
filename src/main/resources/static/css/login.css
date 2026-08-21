@@ -1,0 +1,17 @@
+body {
+	background: #f7f9fc
+}
+
+.auth-logo {
+	font-size: 20px;
+	font-weight: 800;
+	margin-bottom: 30px
+}
+
+.auth-box {
+	border: 1px solid #dfe5ee;
+	border-radius: 8px;
+	padding: 28px;
+	background: #fff;
+	box-shadow: 0 5px 20px rgba(30, 55, 90, .05)
+}

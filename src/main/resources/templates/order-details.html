@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order Details</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	<header class="top">
+		<div class="logo">BookStore</div>
+		<nav class="nav">
+			<a href="/home">Home</a><a href="/cart">Cart</a><a href="/orders">My
+				Orders</a>
+		</nav>
+		<div class="icons">
+			<a href="/logout">Logout</a>
+		</div>
+	</header>
+	<main class="wrap">
+		<div class="section-title">
+			<h2>Order Details</h2>
+			<a class="back" href="/orders">← Back to Orders</a>
+		</div>
+		<div class="panel">
+			<div class="order-head">
+				<div>
+					<small>Order ID</small>
+					<h3 th:text="${'ORD' + order.id}"></h3>
+				</div>
+				<span class="status" th:text="${order.status}"></span>
+			</div>
+			<div class="detail-grid">
+				<div>
+					<small>Order Date</small><b
+						th:text="${#temporals.format(order.createdAt,'dd MMM yyyy, hh:mm a')}"></b>
+				</div>
+				<div>
+					<small>Payment</small><b th:text="${order.paymentMethod}"></b>
+				</div>
+				<div class="wide">
+					<small>Delivery Address</small><b th:text="${order.address}"></b>
+				</div>
+			</div>
+			<table class="table">
+				<thead>
+					<tr>
+						<th>Book</th>
+						<th>Qty</th>
+						<th>Price</th>
+						<th>Total</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="item:${order.items}">
+						<td th:text="${item.book.title}"></td>
+						<td th:text="${item.quantity}"></td>
+						<td th:text="${'₹' + item.price}"></td>
+						<td th:text="${'₹' + item.lineTotal}"></td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="cart-summary">
+				<span>Grand Total</span><strong th:text="${'₹' + order.totalAmount}"></strong>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

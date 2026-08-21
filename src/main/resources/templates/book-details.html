@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Book Details</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	<header class="top">
+		<div class="logo">BookStore</div>
+		<nav class="nav">
+			<a href="/home">Home</a><a href="/home">Books</a><a
+				href="/home#categories">Categories</a><a href="/orders">My
+				Orders</a>
+		</nav>
+		<div class="icons">
+			<a href="/cart">🛒 Cart</a>
+		</div>
+	</header>
+	<main class="wrap">
+		<a class="back" href="/home">‹ Back to Books</a>
+		<div class="panel detail">
+			<img th:src="${book.imageUrl}" th:alt="${book.title}">
+			<div>
+				<h1 th:text="${book.title}"></h1>
+				<div class="author" th:text="${book.author}"></div>
+				<div class="stars" style="margin-top: 10px">
+					★★★★★ <span style="color: #172033">(125 Reviews)</span>
+				</div>
+				<div class="big-price" th:text="'₹'+${book.price}"></div>
+				<div class="stock"
+					th:text="'In Stock ('+${book.stock}+' available)'"></div>
+				<p style="font-size: 12px; line-height: 1.6; color: #626b79"
+					th:text="${book.description}"></p>
+				<form method="post" action="/cart/add">
+					<input type="hidden" name="bookId" th:value="${book.id}">
+					<div class="qty">
+						<button type="button" onclick="this.nextElementSibling.stepDown()">−</button>
+						<input name="quantity" type="number" value="1" min="1">
+						<button type="button"
+							onclick="this.previousElementSibling.stepUp()">+</button>
+					</div>
+					<button class="btn">Add to Cart</button>
+				</form>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>BookStore - Home</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	<header class="top">
+		<div class="logo">BookStore</div>
+		<nav class="nav">
+			<a href="/home">Home</a><a href="/home">Books</a><a
+				href="#categories">Categories</a><a href="/orders">My Orders</a>
+		</nav>
+		<div class="icons">
+			<a href="/cart">🛒 Cart</a><a href="/logout">Logout</a>
+		</div>
+	</header>
+	<main class="wrap">
+		<form action="/home">
+			<input class="search" name="q" th:value="${query}"
+				placeholder="Search books by title or author... 🔍">
+		</form>
+		<div class="hero">
+			<div>
+				<h1>
+					Find Your Next<br>Favorite Book
+				</h1>
+				<p>Thousands of books, one destination.</p>
+				<a href="#books" class="btn">Explore Books</a>
+			</div>
+		</div>
+		<div id="categories" class="categories">
+			<a class="chip"
+				th:classappend="${query==null and categories.size()>0?'active':''}"
+				href="/home">All</a><a class="chip" th:each="c:${categories}"
+				th:text="${c.name}" th:href="@{/home(category=${c.id})}"></a>
+		</div>
+		<div id="books" class="section-title">
+			<h2>Popular Books</h2>
+			<span style="font-size: 10px; color: #1455c0">View All</span>
+		</div>
+		<div class="grid">
+			<div class="card" th:each="book:${books}">
+				<img class="book-img" th:src="${book.imageUrl}"
+					th:alt="${book.title}">
+				<h3 th:text="${book.title}"></h3>
+				<div class="author" th:text="${book.author}"></div>
+				<div class="stars">
+					★★★★★ <span style="color: #6f7785">(125 Reviews)</span>
+				</div>
+				<div class="price" th:text="'₹'+${book.price}"></div>
+				<div class="card-actions">
+					<a class="btn secondary" th:href="@{/books/{id}(id=${book.id})}">View
+						Details</a>
+					<form method="post" action="/cart/add">
+						<input type="hidden" name="bookId" th:value="${book.id}">
+						<button class="btn">Add to Cart</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

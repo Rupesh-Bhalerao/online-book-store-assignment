@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BookStore - Error</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	<div class="form">
+		<div class="auth-logo">BookStore</div>
+		<div class="auth-box">
+			<div class="empty-icon">⚠️</div>
+			<h1>Something went wrong</h1>
+			<p class="muted" th:text="${message}"></p>
+			<a class="btn full" href="/home">Back to Home</a><a class="back"
+				style="display: block; margin-top: 15px" href="/cart">Go to Cart</a>
+		</div>
+	</div>
+</body>
+</html>

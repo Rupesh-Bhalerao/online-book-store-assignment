@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>BookStore - Login</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	<div class="form">
+		<div class="auth-logo">BookStore</div>
+		<div class="auth-box">
+			<h1>Welcome back</h1>
+			<p class="muted" style="text-align: left">Login to continue
+				shopping.</p>
+			<div th:if="${success}" class="alert success" th:text="${success}"></div>
+			<div th:if="${error}" class="alert error" th:text="${error}"></div>
+			<form method="post" action="/login">
+				<div class="field">
+					<label>Email</label><input type="email" name="email" required>
+				</div>
+				<div class="field">
+					<label>Password</label><input type="password" name="password"
+						required>
+				</div>
+				<button class="btn">Login</button>
+			</form>
+			<p class="muted">
+				New customer? <a href="/register">Create account</a>
+			</p>
+		</div>
+	</div>
+</body>
+</html>
