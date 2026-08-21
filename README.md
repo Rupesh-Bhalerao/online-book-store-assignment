@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Online Book Store - Spring Boot Company Test Assignment
 
 A simple, clean implementation of the supplied Online Book Store assignment UI using Spring Boot, Spring Data JPA, Hibernate, MySQL, Thymeleaf, HTML and CSS.
@@ -78,3 +79,7 @@ No real card number, CVV, or payment gateway is used. The selected payment metho
 
 ## Important
 This is intentionally a simple company-test assignment. Payment is simulated rather than connected to a real payment provider.
+=======
+# online-book-store-assignment
+assignment
+>>>>>>> 13cae82ecf2406b5fda72361afc2346946943619
